@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load tailwind_filters %}
+
+{% block title %}Подтверждение почты | TubeStudio{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-20 px-4">
+    <div class="bg-[#16161b] border border-zinc-800 p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden text-center">
+        <div class="absolute -top-20 -right-20 w-48 h-48 bg-emerald-600/10 rounded-full blur-3xl"></div>
+        
+        <div class="flex justify-center mb-8">
+            <div class="w-20 h-20 bg-emerald-600/10 rounded-full flex items-center justify-center border border-emerald-600/20 shadow-lg shadow-emerald-900/10">
+                <svg class="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+            </div>
+        </div>
+
+        <h2 class="text-3xl font-black text-white tracking-tighter mb-4">Проверьте почту</h2>
+        <p class="text-zinc-500 text-sm mb-10 font-medium leading-relaxed">
+            Мы отправили секретный код подтверждения. <br>
+            Введите его ниже, чтобы активировать канал.
+        </p>
+        
+        <form method="post" class="space-y-6 dark-form">
+            {% csrf_token %}
+            
+            <div class="text-left">
+                {{ form|crispy }}
+            </div>
+            
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-full font-black text-xs uppercase tracking-[0.2em] transition transform hover:scale-[1.02] active:scale-95 shadow-xl shadow-emerald-900/20">
+                Активировать аккаунт
+            </button>
+        </form>
+        
+        <div class="mt-10 pt-6 border-t border-zinc-800/50">
+            <p class="text-zinc-600 text-[10px] font-black uppercase tracking-widest leading-relaxed">
+                Не пришло письмо? <br>
+                <a href="#" class="text-emerald-500 hover:text-emerald-400 transition">Отправить код повторно</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Наши фирменные темные поля ввода */
+    .dark-form label {
+        display: block;
+        font-size: 10px !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.1em !important;
+        color: #52525b !important;
+        margin-bottom: 8px !important;
+        margin-left: 4px !important;
+    }
+
+    .dark-form input {
+        width: 100% !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid #27272a !important;
+        border-radius: 1.25rem !important;
+        padding: 1.25rem !important;
+        color: #f4f4f5 !important;
+        font-size: 1.25rem !important; /* Увеличим шрифт для кода */
+        text-align: center;
+        letter-spacing: 0.2em;
+        transition: all 0.3s ease !important;
+    }
+
+    .dark-form input:focus {
+        border-color: #10b981 !important; /* emerald-500 */
+        outline: none !important;
+        box-shadow: 0 0 0 1px #10b981 !important;
+    }
+
+    /* Анимация пульсации иконки */
+    .bg-emerald-600\/10 {
+        animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.2); }
+        70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+</style>
+{% endblock %}

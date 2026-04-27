@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - TubeClone Studio{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-10 pb-4 border-b border-zinc-800/50">
+    <div>
+        <h1 class="text-3xl font-extrabold text-white tracking-tighter">Рекомендации</h1>
+        <p class="text-zinc-500">Посмотрите, что нового загрузили сегодня</p>
+    </div>
+    {% if user.is_authenticated %}
+    <a href="{% url 'video_add' %}" class="flex items-center bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105 active:scale-95 text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+        </svg>
+        Опубликовать
+    </a>
+    {% endif %}
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10 p-2">
+    {% for video in videos %}
+    <div class="group bg-[#16161b] rounded-2xl overflow-hidden shadow-xl hover:scale-[1.03] transition-all duration-300 border border-zinc-800/50 hover:border-zinc-700">
+        <div class="relative aspect-video overflow-hidden">
+            <a href="{% url 'video_detail' video.pk %}">
+                <video 
+                    class="w-full h-full object-cover preview-video" 
+                    poster="{{ video.thumbnail.url }}" 
+                    muted 
+                    loop 
+                    preload="none">
+                    <source src="{{ video.file.url }}" type="video/mp4">
+                </video>
+            </a>
+            <div class="absolute bottom-2 right-2 bg-black/80 text-white text-[11px] px-2.5 py-1 rounded-md font-bold tracking-wider">
+                12:45
+            </div>
+        </div>
+
+        <div class="flex space-x-3.5 p-5">
+            <div class="flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-zinc-700 flex items-center justify-center text-white font-black text-md border-2 border-zinc-600 shadow-inner">
+                    {{ video.author.username|slice:":1"|upper }}
+                </div>
+            </div>
+            <div class="flex flex-col flex-grow">
+                <a href="{% url 'video_detail' video.pk %}" class="font-bold text-white leading-snug line-clamp-2 hover:text-red-500 transition">
+                    {{ video.title }}
+                </a>
+                <p class="text-sm text-zinc-400 mt-2.5 hover:text-white transition">@{{ video.author.username }}</p>
+                <p class="text-xs text-zinc-500 mt-1.5">{{ video.views }} просмотров • {{ video.created_at|timesince }} назад</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-24 bg-[#16161b] rounded-2xl border-2 border-dashed border-zinc-800">
+        <div class="text-7xl mb-6">📺</div>
+        <h2 class="text-2xl font-bold text-zinc-300">Видео пока нет</h2>
+        <p class="text-zinc-500 mt-2">Станьте первым, кто загрузит контент!</p>
+        <a href="{% url 'video_add' %}" class="mt-8 inline-block bg-zinc-800 text-white px-8 py-3 rounded-full hover:bg-red-600 transition">Добавить видео</a>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    document.querySelectorAll('.preview-video').forEach(video => {
+        video.addEventListener('mouseenter', () => {
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => { console.log("Автовоспроизведение заблокировано браузером"); });
+            }
+        });
+        video.addEventListener('mouseleave', () => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    });
+</script>
+
+<style>
+    /* line-clamp (обрезка заголовков) */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+{% endblock %}

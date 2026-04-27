@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить видео - TubeStudio{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-20">
+    <div class="bg-[#16161b] border border-zinc-800 p-10 rounded-[2.5rem] shadow-2xl text-center relative overflow-hidden">
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-red-600/10 rounded-full blur-3xl"></div>
+        
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-red-600/10 rounded-full mb-6 border border-red-600/20">
+            <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+        </div>
+
+        <h2 class="text-3xl font-black text-white tracking-tighter mb-4">Удалить видео?</h2>
+        
+        <p class="text-zinc-500 text-sm mb-10 leading-relaxed px-4">
+            Вы собираетесь безвозвратно удалить <br>
+            <span class="text-zinc-200 font-bold">"{{ object.title }}"</span>. <br>
+            Это действие нельзя будет отменить.
+        </p>
+        
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <button type="submit" 
+                    class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-full font-black text-xs uppercase tracking-[0.2em] transition transform hover:scale-[1.02] active:scale-95 shadow-xl shadow-red-900/20">
+                Да, удалить навсегда
+            </button>
+            
+            <a href="{% url 'my_content' %}" 
+               class="block w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 py-4 rounded-full font-black text-xs uppercase tracking-[0.2em] transition">
+                Отмена
+            </a>
+        </form>
+    </div>
+
+    <p class="text-center text-zinc-600 text-[10px] mt-8 uppercase tracking-widest">
+        TubeStudio &copy; 2024 Safety Protocol
+    </p>
+</div>
+
+<style>
+    .bg-\[\#16161b\] {
+        animation: modal-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modal-pop {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+{% endblock %}

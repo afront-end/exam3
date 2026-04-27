@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load tailwind_filters %}
+
+{% block title %}Детали видео | TubeClone Studio{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto mt-6">
+    <div class="flex items-center justify-between mb-8 px-4">
+        <div>
+            <h1 class="text-3xl font-black text-white tracking-tighter">
+                {% if form.instance.pk %}Редактирование{% else %}Загрузка видео{% endif %}
+            </h1>
+            <p class="text-zinc-500 text-sm mt-1">Заполните сведения, чтобы зрители узнали о вашем видео</p>
+        </div>
+        <a href="{% url 'home' %}" class="p-3 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-full transition shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-8">
+        {% csrf_token %}
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-[#16161b] border border-zinc-800 rounded-[2.5rem] p-8 shadow-2xl">
+                    <h2 class="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-6">Сведения</h2>
+                    
+                    <div class="space-y-6 dark-form">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-zinc-400 ml-1">Название (обязательно)</label>
+                            {{ form.title }}
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-zinc-400 ml-1">Описание</label>
+                            {{ form.description }}
+                        </div>
+
+                        {% if form.category %}
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-zinc-400 ml-1">Категория</label>
+                            {{ form.category }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-[#16161b] border border-zinc-800 rounded-[2.5rem] p-8 shadow-2xl">
+                    <h2 class="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-6">Медиа</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="p-5 bg-[#0e0e11] rounded-3xl border border-dashed border-zinc-800 hover:border-red-600/50 transition group">
+                            <label class="block text-xs font-bold text-zinc-500 mb-3 uppercase tracking-wider">Видео файл</label>
+                            <div class="text-zinc-400 overflow-hidden">
+                                {{ form.file }}
+                            </div>
+                            <p class="text-[10px] text-zinc-600 mt-3 italic">MP4, WebM или MOV</p>
+                        </div>
+
+                        <div class="p-5 bg-[#0e0e11] rounded-3xl border border-dashed border-zinc-800 hover:border-red-600/50 transition group">
+                            <label class="block text-xs font-bold text-zinc-500 mb-3 uppercase tracking-wider">Значок (превью)</label>
+                            <div class="text-zinc-400">
+                                {{ form.thumbnail }}
+                            </div>
+                            <p class="text-[10px] text-zinc-600 mt-3 italic">Рекомендуется 1280x720</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-red-600/5 border border-red-600/20 rounded-[2rem] p-6">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-xl">💡</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-red-500">Совет для авторов</h4>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Интригующее название и яркая обложка увеличивают количество кликов в 2 раза.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#16161b] border border-zinc-800 rounded-[2rem] px-8 py-5 flex items-center justify-between shadow-2xl">
+            <p class="text-zinc-500 text-xs hidden md:block">Все изменения сохраняются в реальном времени</p>
+            <div class="flex items-center space-x-6 w-full md:w-auto">
+                <a href="{% url 'home' %}" class="flex-grow md:flex-grow-0 text-center px-8 py-3 text-zinc-400 hover:text-white font-bold text-sm transition">
+                    Отмена
+                </a>
+                <button type="submit" class="flex-grow md:flex-grow-0 bg-red-600 hover:bg-red-700 text-white px-12 py-3.5 rounded-full font-black text-xs uppercase tracking-[0.2em] transition transform hover:scale-105 active:scale-95 shadow-xl shadow-red-900/20">
+                    {% if form.instance.pk %}Сохранить{% else %}Опубликовать{% endif %}
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Стилизация стандартных Django полей под темную тему */
+    .dark-form input[type="text"], 
+    .dark-form textarea, 
+    .dark-form select {
+        width: 100%;
+        background-color: #0e0e11 !important;
+        border: 1px solid #27272a !important;
+        border-radius: 1.25rem !important;
+        padding: 1rem 1.25rem !important;
+        color: #f4f4f5 !important;
+        font-size: 0.875rem !important;
+        transition: all 0.3s ease;
+    }
+
+    .dark-form input:focus, 
+    .dark-form textarea:focus, 
+    .dark-form select:focus {
+        border-color: #dc2626 !important;
+        outline: none !important;
+        box-shadow: 0 0 0 1px #dc2626 !important;
+    }
+
+    .dark-form textarea {
+        min-height: 180px;
+    }
+
+    /* Стилизация полей выбора файлов */
+    input[type="file"] {
+        font-size: 0.75rem;
+    }
+    
+    input[type="file"]::-webkit-file-upload-button {
+        background: #27272a;
+        border: none;
+        border-radius: 0.75rem;
+        color: white;
+        padding: 0.5rem 1rem;
+        margin-right: 1rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    input[type="file"]::-webkit-file-upload-button:hover {
+        background: #3f3f46;
+    }
+</style>
+{% endblock %}

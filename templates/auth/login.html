@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load tailwind_filters %}
+
+{% block title %}Вход | TubeStudio{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 px-4">
+    <div class="bg-[#16161b] border border-zinc-800 p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-48 h-48 bg-red-600/10 rounded-full blur-3xl"></div>
+        
+        <div class="flex justify-center mb-8">
+            <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-900/20 rotate-3">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 .6-.03 1.29-.1 2.09-.06.8-.15 1.43-.28 1.9-.13.47-.35.84-.66 1.1-.31.25-.71.43-1.2.54-.49.11-1.18.21-2.07.3-.89.09-1.8.14-2.74.15l-2.95.02c-.94 0-1.85-.06-2.74-.15-.89-.09-1.58-.19-2.07-.3-.49-.11-.89-.29-1.2-.54-.31-.26-.53-.63-.66-1.1-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-.6.03-1.29.1-2.09.06-.8.15-1.43.28-1.9.13-.47.35-.84.66-1.1.31-.25.71-.43 1.2-.54.49-.11 1.18-.21 2.07-.3.89-.09 1.8-.14 2.74-.15l2.95-.02c.94 0 1.85.06 2.74.15.89.09 1.58.19 2.07.3.49.11.89.29 1.2.54.31.26.53.63.66 1.1z"/>
+                </svg>
+            </div>
+        </div>
+
+        <h2 class="text-3xl font-black text-white text-center tracking-tighter mb-2">С возвращением!</h2>
+        <p class="text-zinc-500 text-center text-sm mb-10 font-medium">Войдите, чтобы управлять своим каналом</p>
+        
+        <form method="post" class="space-y-6 dark-form">
+            {% csrf_token %}
+            
+            <div class="space-y-4">
+                {{ form|crispy }}
+            </div>
+            
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-full font-black text-xs uppercase tracking-[0.2em] transition transform hover:scale-[1.02] active:scale-95 shadow-xl shadow-red-900/20">
+                Войти в систему
+            </button>
+        </form>
+        
+        <div class="mt-10 pt-6 border-t border-zinc-800/50 text-center">
+            <p class="text-zinc-500 text-xs font-bold uppercase tracking-widest">
+                Нет аккаунта? 
+                <a href="{% url 'register' %}" class="text-white hover:text-red-500 ml-2 transition">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-8 flex justify-center space-x-6">
+        <a href="#" class="text-zinc-600 hover:text-zinc-400 text-[10px] uppercase font-black tracking-widest transition">Помощь</a>
+        <a href="#" class="text-zinc-600 hover:text-zinc-400 text-[10px] uppercase font-black tracking-widest transition">Конфиденциальность</a>
+    </div>
+</div>
+
+<style>
+    /* Стилизация crispy-полей под темный Dribbble стиль */
+    .dark-form label {
+        display: block;
+        font-size: 10px !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.1em !important;
+        color: #52525b !important; /* zinc-500 */
+        margin-bottom: 8px !important;
+        margin-left: 4px !important;
+    }
+
+    .dark-form input {
+        width: 100% !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid #27272a !important;
+        border-radius: 1.25rem !important;
+        padding: 1rem 1.25rem !important;
+        color: #f4f4f5 !important;
+        font-size: 0.875rem !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .dark-form input:focus {
+        border-color: #dc2626 !important; /* red-600 */
+        outline: none !important;
+        box-shadow: 0 0 0 1px #dc2626 !important;
+        background-color: #16161b !important;
+    }
+
+    /* Убираем стандартные ошибки django если они есть */
+    .invalid-feedback {
+        font-size: 11px !important;
+        color: #ef4444 !important;
+        margin-top: 4px !important;
+        margin-left: 4px !important;
+    }
+</style>
+{% endblock %}
