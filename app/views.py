@@ -144,7 +144,6 @@ class MyContentListView(LoginRequiredMixin, ListView):
     context_object_name = 'user_videos'
 
     def get_queryset(self):
-        # Фильтруем видео: только те, где автор — текущий юзер
         return Video.objects.filter(author=self.request.user).order_by('-created_at')
     
 class ToggleSubscribeView(LoginRequiredMixin, View):
@@ -188,18 +187,15 @@ class VideoDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 class UserProfileView(DetailView):
     model = User
     template_name = 'user_profile.html'
-    context_object_name = 'profile_user' # Называем так, чтобы не путать с request.user
+    context_object_name = 'profile_user'
 
     def get_object(self):
-        # Ищем пользователя по username из URL
         return get_object_or_404(User, username=self.kwargs.get('username'))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Получаем все видео этого пользователя
         context['user_videos'] = Video.objects.filter(author=self.get_object()).order_by('-created_at')
         
-        # Проверяем подписку, если текущий зритель залогинен
         if self.request.user.is_authenticated:
             context['is_subscribed'] = self.get_object().subscribers.filter(user=self.request.user).exists()
         
@@ -213,19 +209,16 @@ class SubscriptionsListView(LoginRequiredMixin, ListView):
     paginate_by = 24
 
     def get_queryset(self):
-        # 1. Получаем ID всех авторов, на которых подписан юзер через твою модель
         subscribed_ids = Subscription.objects.filter(
             user=self.request.user
         ).values_list('author_id', flat=True)
         
-        # 2. Возвращаем видео этих авторов
         return Video.objects.filter(
             author_id__in=subscribed_ids
         ).select_related('author').order_by('-created_at')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Достаем объекты авторов для «кружочков» в шапке
         context['subscribed_authors'] = [
             sub.author for sub in Subscription.objects.filter(
                 user=self.request.user
